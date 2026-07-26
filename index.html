@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fecfef);
+    overflow:hidden;
+}
+
+.tarjeta{
+    background:white;
+    width:400px;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    z-index:2;
+}
+
+h1{
+    color:#ff4081;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+button{
+    background:#ff4081;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#e91e63;
+}
+
+.corazon{
+    font-size:55px;
+    animation:latido 1s infinite;
+}
+
+@keyframes latido{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+
+.globo{
+    position:absolute;
+    bottom:-100px;
+    width:50px;
+    height:70px;
+    border-radius:50%;
+    animation:subir 10s linear infinite;
+}
+
+.globo::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:50px;
+    background:#666;
+    left:50%;
+    top:70px;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="tarjeta">
+    <div class="corazon">🎂❤️</div>
+
+    <h1>¡Felizz Cumpleañoss Mi Princesaa!</h1>
+
+    <p id="mensaje">
+        Hoy es un día muy especial porque celebramos los 15 añitoss de la persona que cambio mi vida de una forma inesperada.
+    </p>
+
+    <button onclick="mostrarSorpresa()">
+        Abrir Sorpresa 🎁
+    </button>
+</div>
+
+<script>
+function mostrarSorpresa(){
+    document.getElementById("mensaje").innerHTML =
+    "✨ ¡Felizz cumpleañoss mi vidaa!. Gracias por estar en cada momento conmigo, por amarme como lo haces y por como me haces sentir cada dia. Te deseo lo mejor y que ese dia sea un día lleno de felicidad para tii porque te mereces lo mejorr del mundo y muchoo mass. Te amo infinitamente amor de mi vidaa❤️🎂🎉";
+}
+
+// Crear globos animados
+for(let i=0; i<20; i++){
+    const globo = document.createElement("div");
+    globo.classList.add("globo");
+
+    const colores = [
+        "#ff4081",
+        "#ff9800",
+        "#2196f3",
+        "#4caf50",
+        "#9c27b0"
+    ];
+
+    globo.style.background =
+        colores[Math.floor(Math.random()*colores.length)];
+
+    globo.style.left = Math.random()*100 + "vw";
+    globo.style.animationDuration =
+        (6 + Math.random()*6) + "s";
+
+    document.body.appendChild(globo);
+}
+</script>
+
+</body>
+</html>
